@@ -46,6 +46,11 @@ leftLane = -44.5 # One lane left
 myController.changeLane(rightLane)
 myController.changeLane(leftLane)
 
+```
+The `setSpeed` function takes two arguments, `speed` and `accel`, which are used to set the speed and acceleration of the car. The `leftLane` and `rightLane` functions take a single argument `lanes` and move the car to the specified lane on the left or right side respectively. The `changeLane` function takes a single argument which specifies the distance to move the car to the left or right. 
+
+```python
+
 @myCar.notifyCallback(type=cars.Receive.trackChange) # Gets triggered every new track
 def newTrack(sender, data):
     print("New track")
@@ -56,9 +61,6 @@ def specialTrack(sender, data):
 
 print(myCar.ping()) # Prints the car ping
 ```
-
-The `setSpeed` function takes two arguments, `speed` and `accel`, which are used to set the speed and acceleration of the car. The `leftLane` and `rightLane` functions take a single argument `lanes` and move the car to the specified lane on the left or right side respectively. The `changeLane` function takes a single argument which specifies the distance to move the car to the left or right. 
-
 The `notifyCallback` decorator is used to register a callback function to be called when a specific event occurs. In this case, there are two callbacks registered for the `myCar` instance: `newTrack` which is triggered every time a new track is detected, and `specialTrack` which is triggered every time a special track is detected.
 
 The `ping` function prints the ping of the car.
